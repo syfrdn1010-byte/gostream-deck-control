@@ -1,0 +1,53 @@
+# OSEE GoStream Control for Android
+
+Aplikasi Android lengkap untuk mengontrol **seluruh fitur OSEE GoStream Deck / Duet / Duet 8 ISO** melalui koneksi jaringan lokal yang sama (**Wi-Fi / Ethernet LAN**), dirancang setara dengan aplikasi **OSEE GoStream Desktop Control Software**.
+
+## Protokol Jaringan Resmi yang Didukung
+- **Control & Full State Sync**: TCP Port **`19010`** menggunakan framing biner resmi OSEE (`0xEB 0xA6 0x00` + `uint16 LE length` + UTF-8 JSON `get`/`set`/`pus` + `CRC-16/MODBUS`).
+- **Auto-Discovery Jaringan**:
+  1. Native Android **NSD / mDNS / Bonjour** (`_oseectrl._tcp.`).
+  2. **Fast Subnet Scanner** port `19010` otomatis pada subnet Wi-Fi aktif.
+  3. Input IP manual + riwayat perangkat tersimpan + Auto-Reconnect.
+- **Wireless Camera Tally**: TCP State + UDP Tally Port **`19018` (Send) / `19019` (Read)** (`pgmTally` & `pvwTally`).
+- **Hardware Simulator Bawaan**: Mode simulasi penuh `GoStream Deck (4 HDMI)` & `GoStream Duet 8 ISO` untuk latihan produksi tanpa perangkat fisik.
+
+## Daftar Fitur (Setara Aplikasi Desktop OSEE GoStream)
+1. **Switcher / Mix Effect (M/E)**:
+   - Program Bus (**PGM**) & Preview Bus (**PVW**) (`IN 1–4/8`, `AUX`, `S/SRC`, `MP 1`, `MP 2`, `COL 1`, `COL 2`, `BARS`, `BLK`).
+   - **Next Transition** (`BKGD`, `KEY 1`, `DSK 1` Tie) + `KEY ON AIR`, `DSK ON AIR`, `S/SRC`.
+   - **Transition Control**: `CUT`, `AUTO`, **T-Bar Fader interaktif**, `PREV` (Transition Preview), dan **FTB (Fade to Black)** + Rate + AFV.
+   - **Transition Styles**: `MIX`, `DIP` (Dip Fill Source), `WIPE` (18 Wipe Patterns, Normal/Inverse, Softness, Symmetry, Border, X/Y Position).
+2. **Upstream Keyers (USK) & Downstream Keyers (DSK)**:
+   - **PIP (Picture-in-Picture)** dengan kanvas sentuh 16:9 drag-and-drop, preset sudut, ukuran, border HSL, dan crop/mask.
+   - **Chroma Key** (Green/Blue screen sample cursor X/Y, Foreground, Background, Key Edge, Flying resize).
+   - **Luma Key** & **Pattern Key** (Pre-multiplied alpha, Clip, Gain, Invert, 18 bentuk pattern).
+   - **DSK** untuk Lower-Thirds & Logo (`MP 1/2` Fill + Key, Clip, Gain, Pre-multiplied, Invert, Mask).
+3. **SuperSource (MultiSource)**:
+   - 6 gaya tata letak OSEE Desktop, sumber Window 1–2/4, Background Fill, offset vertikal, Crop L/R/T/B, dan Border HSL.
+4. **Media Players & SD/SSD Video Playback**:
+   - **32 Still Image Pool** untuk `MP 1` & `MP 2`.
+   - **AUX Video Player** (`Play`, `Pause`, `Stop`, pemilihan file SD Card, `Repeat/Loop`, Group Mode, OSD Progress Bar).
+   - **Color Generators** (`Color 1` & `Color 2` HSL).
+5. **Audio Mixing Console & Podcast Auto-Switching**:
+   - Fader vertikal per kanal (`MIC 1`, `MIC 2`, `IN 1–4/8`, `AUX`, `PGM Master`) dengan **Live Stereo VU Meter**.
+   - Mode `ON`, `OFF`, dan **`AFV` (Audio Follow Video)**.
+   - Konfigurasi input `Mic / Mic + 48V Phantom / Line`, Analog Gain, **Audio Sync Delay (0–500 ms)**, Pan, `HPF (Low Cut)`, `Noise Gate`, `Compressor`, `EQ`, `PGM Limiter`, dan `Headphone Monitor`.
+   - **Auto Switching** berbasis suara (Podcast Host A / Guest B / A+B Wide Shot, Threshold dB, Kecepatan & Prioritas).
+6. **Multi-Platform Live Streaming & ISO Recording**:
+   - **3 Tujuan RTMP/RTMPS Simultan** (YouTube, Facebook, Twitch, TikTok, Restream, Custom RTMP) + Stream Key + Kualitas Bitrate + Master `GO LIVE`.
+   - **SD / USB SSD Recording** (`PGM` & `ISO Multi-Channel`, `H.264` / `H.265`, sisa kapasitas & durasi).
+7. **100-Slot Macro Engine**:
+   - Jalankan, hentikan, **rekam Macro langsung dari Android**, sisipkan jeda (`Macro Sleep 50–10000 ms`), ubah nama, atau hapus.
+8. **System, Output Routing, NDI|HX & Wireless Tally Light**:
+   - Routing output `HDMI Out 1`, `HDMI Out 2`, `USB-C Webcam (UVC)`, dan `AUX`.
+   - Format sistem `1080p24/25/30/50/60` & **Vertical Mode (`1080x1920`)**, Color Space, Multiview Swap/Safe Marker/Audio Meter, Custom UMD Labels, NDI|HX Connect.
+   - **Layar Penuh Wireless Camera Tally Light** untuk kameramen + **Live Binary Protocol Console**.
+
+## Cara Build APK Android
+```bash
+flutter pub get
+flutter test
+flutter build apk --release
+```
+File APK hasil build tersedia di:
+`build/app/outputs/flutter-apk/app-release.apk`
