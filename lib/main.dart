@@ -6,6 +6,7 @@ import 'protocol/gostream_transport.dart';
 import 'ui/tabs/audio_mixer_tab.dart';
 import 'ui/tabs/keyers_supersource_tab.dart';
 import 'ui/tabs/macros_tab.dart';
+import 'ui/tabs/ptz_control_tab.dart';
 import 'ui/tabs/settings_tally_tab.dart';
 import 'ui/tabs/stream_record_tab.dart';
 import 'ui/tabs/switcher_tab.dart';
@@ -103,6 +104,7 @@ class _GoStreamStudioShellState extends State<GoStreamStudioShell> {
 
         final pages = <Widget>[
           SwitcherTab(controller: ctrl),
+          PtzControlTab(controller: ctrl),
           KeyersSuperSourceTab(controller: ctrl),
           AudioMixerTab(controller: ctrl),
           StreamRecordTab(controller: ctrl),
@@ -146,8 +148,9 @@ class _GoStreamStudioShellState extends State<GoStreamStudioShell> {
                           color: BroadcastColors.textPrimary,
                         ),
                       ),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
                         children: <Widget>[
                           FilledButton.tonalIcon(
                             style: FilledButton.styleFrom(
@@ -159,7 +162,6 @@ class _GoStreamStudioShellState extends State<GoStreamStudioShell> {
                             icon: const Icon(Icons.memory_rounded, size: 15),
                             label: const Text('Coba Simulator'),
                           ),
-                          const SizedBox(width: 8),
                           FilledButton.icon(
                             style: FilledButton.styleFrom(
                               visualDensity: VisualDensity.compact,
@@ -230,6 +232,11 @@ class _GoStreamStudioShellState extends State<GoStreamStudioShell> {
                                 label: Text('Switcher'),
                               ),
                               NavigationRailDestination(
+                                icon: Icon(Icons.videocam_outlined),
+                                selectedIcon: Icon(Icons.videocam_rounded),
+                                label: Text('PTZ'),
+                              ),
+                              NavigationRailDestination(
                                 icon: Icon(Icons.layers_outlined),
                                 selectedIcon: Icon(Icons.layers_rounded),
                                 label: Text('Key & S/SRC'),
@@ -268,50 +275,133 @@ class _GoStreamStudioShellState extends State<GoStreamStudioShell> {
           ),
           bottomNavigationBar: isTabletLandscape
               ? null
-              : NavigationBar(
-                  height: 62,
-                  backgroundColor: BroadcastColors.bgPanel,
-                  indicatorColor: BroadcastColors.accentCyan.withValues(
-                    alpha: 0.2,
-                  ),
+              : _BroadcastBottomBar(
                   selectedIndex: _tabIndex,
-                  onDestinationSelected: (int idx) =>
-                      setState(() => _tabIndex = idx),
-                  destinations: const <NavigationDestination>[
-                    NavigationDestination(
-                      icon: Icon(Icons.switch_video_outlined),
-                      selectedIcon: Icon(Icons.switch_video_rounded),
-                      label: 'Switcher',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.layers_outlined),
-                      selectedIcon: Icon(Icons.layers_rounded),
-                      label: 'Key/SSRC',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.equalizer_rounded),
-                      selectedIcon: Icon(Icons.graphic_eq_rounded),
-                      label: 'Audio',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.wifi_tethering_rounded),
-                      selectedIcon: Icon(Icons.sensors_rounded),
-                      label: 'Live/Rec',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.bolt_outlined),
-                      selectedIcon: Icon(Icons.bolt_rounded),
-                      label: 'Macros',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.settings_outlined),
-                      selectedIcon: Icon(Icons.settings_rounded),
-                      label: 'System',
-                    ),
-                  ],
+                  onSelect: (int idx) => setState(() => _tabIndex = idx),
                 ),
         );
       },
+    );
+  }
+}
+
+class _BroadcastBottomBar extends StatelessWidget {
+  final int selectedIndex;
+  final ValueChanged<int> onSelect;
+
+  const _BroadcastBottomBar({
+    required this.selectedIndex,
+    required this.onSelect,
+  });
+
+  static const List<({IconData icon, IconData activeIcon, String label})>
+  _items = <({IconData icon, IconData activeIcon, String label})>[
+    (
+      icon: Icons.switch_video_outlined,
+      activeIcon: Icons.switch_video_rounded,
+      label: 'Switcher',
+    ),
+    (
+      icon: Icons.videocam_outlined,
+      activeIcon: Icons.videocam_rounded,
+      label: 'PTZ',
+    ),
+    (
+      icon: Icons.layers_outlined,
+      activeIcon: Icons.layers_rounded,
+      label: 'Key/SSRC',
+    ),
+    (
+      icon: Icons.equalizer_rounded,
+      activeIcon: Icons.graphic_eq_rounded,
+      label: 'Audio',
+    ),
+    (
+      icon: Icons.wifi_tethering_rounded,
+      activeIcon: Icons.sensors_rounded,
+      label: 'Live/Rec',
+    ),
+    (
+      icon: Icons.bolt_outlined,
+      activeIcon: Icons.bolt_rounded,
+      label: 'Macros',
+    ),
+    (
+      icon: Icons.settings_outlined,
+      activeIcon: Icons.settings_rounded,
+      label: 'System',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: BroadcastColors.bgPanel,
+        border: Border(top: BorderSide(color: BroadcastColors.border)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 60,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Row(
+              children: List<Widget>.generate(_items.length, (int i) {
+                final item = _items[i];
+                final active = i == selectedIndex;
+                return InkWell(
+                  onTap: () => onSelect(i),
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    constraints: const BoxConstraints(minWidth: 66),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 2,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: active
+                          ? BroadcastColors.accentCyan.withValues(alpha: 0.18)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Icon(
+                          active ? item.activeIcon : item.icon,
+                          size: 20,
+                          color: active
+                              ? BroadcastColors.accentCyan
+                              : BroadcastColors.textMuted,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          item.label,
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: active
+                                ? FontWeight.w800
+                                : FontWeight.w600,
+                            color: active
+                                ? BroadcastColors.accentCyan
+                                : BroadcastColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -359,12 +449,16 @@ class _BroadcastTopBar extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Row(
             children: <Widget>[
-              const Icon(
-                Icons.settings_input_component_rounded,
-                color: BroadcastColors.accentCyan,
-                size: 20,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset(
+                  'assets/images/app_logo.png',
+                  width: 34,
+                  height: 34,
+                  fit: BoxFit.cover,
+                ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 9),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

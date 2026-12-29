@@ -8,12 +8,14 @@ import '../models/gostream_state.dart';
 import '../protocol/gostream_constants.dart';
 import '../protocol/gostream_packet.dart';
 import '../protocol/gostream_transport.dart';
+import 'ptz_controller.dart';
 
 /// Master controller managing LAN TCP/UDP connectivity, full OSEE GoStream
 /// protocol state synchronization, live hardware simulator, and UI updates.
 class GoStreamController extends ChangeNotifier {
   final GoStreamTransport _transport;
   final GoStreamState state = GoStreamState();
+  late final PtzController ptz;
 
   GoStreamConnectionPhase _phase = GoStreamConnectionPhase.disconnected;
   String _connectedAddress = '192.168.1.80';
@@ -45,6 +47,11 @@ class GoStreamController extends ChangeNotifier {
 
   GoStreamController({GoStreamTransport? transport})
     : _transport = transport ?? GoStreamTransport() {
+    ptz = PtzController(
+      savePref: _transport.savePreference,
+      loadPref: _transport.loadPreference,
+      isSimulatorProvider: () => isSimulator,
+    );
     _bindTransportStreams();
     _loadSavedDevices();
   }
@@ -2859,6 +2866,12 @@ class GoStreamController extends ChangeNotifier {
   }
 
   @override
+  void notifyListeners() {
+    ptz.syncWithSwitcherBus(pgmSrc: state.pgmSrc, pvwSrc: state.pvwSrc);
+    super.notifyListeners();
+  }
+
+  @override
   void dispose() {
     _stopSimulator();
     _cmdSub?.cancel();
@@ -2866,6 +2879,7 @@ class GoStreamController extends ChangeNotifier {
     _errSub?.cancel();
     _logSub?.cancel();
     _tallySub?.cancel();
+    ptz.dispose();
     _transport.dispose();
     super.dispose();
   }
