@@ -465,7 +465,9 @@ class _BroadcastTopBar extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      'OSEE ${s.deviceName}',
+                      s.deviceName.toUpperCase().startsWith('OSEE')
+                          ? s.deviceName
+                          : 'OSEE ${s.deviceName}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(

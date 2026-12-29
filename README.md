@@ -52,6 +52,34 @@ Aplikasi Android lengkap untuk mengontrol **seluruh fitur OSEE GoStream Deck / D
    - Format sistem `1080p24/25/30/50/60` & **Vertical Mode (`1080x1920`)**, Color Space, Multiview Swap/Safe Marker/Audio Meter, Custom UMD Labels, NDI|HX Connect.
    - **Layar Penuh Wireless Camera Tally Light** untuk kameramen + **Live Binary Protocol Console**.
 
+## Screenshot Aplikasi
+
+### 1. Switcher / Mix Effect (M/E) & T-Bar Control
+![Switcher Tablet Landscape](docs/screenshots/01_switcher_tablet.png)
+
+### 2. IP PTZ Camera Control (VISCA IP • ONVIF • HTTP CGI)
+![PTZ Control Tablet Landscape](docs/screenshots/02_ptz_control_tablet.png)
+
+### 3. Keyers (USK/DSK), SuperSource, Media & Color Generators
+![Keyers & SuperSource Tablet Landscape](docs/screenshots/03_keyers_supersource_tablet.png)
+
+### 4. Audio Mixing Console & Podcast Auto-Switching
+![Audio Mixing Console Tablet Landscape](docs/screenshots/04_audio_mixer_tablet.png)
+
+### 5. Multi-Platform RTMP Live Streaming & SD/SSD Recording
+![Live Streaming & Recording Tablet Landscape](docs/screenshots/05_live_record_tablet.png)
+
+### 6. 100-Slot Macro Engine
+![Macro Engine Tablet Landscape](docs/screenshots/06_macros_tablet.png)
+
+### 7. System Settings, Output Routing, NDI|HX & Wireless Tally Light
+![Settings & Wireless Tally Tablet Landscape](docs/screenshots/07_settings_tally_tablet.png)
+
+### 8. Tampilan Ponsel Android (Portrait)
+| Switcher (Mobile) | PTZ Control (Mobile) |
+| :---: | :---: |
+| ![Switcher di Ponsel Android](docs/screenshots/08_switcher_phone.png) | ![PTZ Control di Ponsel Android](docs/screenshots/09_ptz_control_phone.png) |
+
 ## Cara Build APK Android
 ```bash
 flutter pub get

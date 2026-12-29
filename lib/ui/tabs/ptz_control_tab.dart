@@ -257,7 +257,7 @@ class PtzControlTab extends StatelessWidget {
                   onPressed: () =>
                       controller.selectPvw(activeCam.linkedSourceId!),
                   child: Text(
-                    'PVW ← ${GoStreamSourceId.shortLabel(activeCam.linkedSourceId!, s.customSourceNames)}',
+                    'PVW: ${GoStreamSourceId.shortLabel(activeCam.linkedSourceId!, s.customSourceNames)}',
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
