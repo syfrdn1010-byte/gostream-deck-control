@@ -6,6 +6,10 @@
 
 Aplikasi Android lengkap untuk mengontrol **seluruh fitur OSEE GoStream Deck / Duet / Duet 8 ISO** + **IP PTZ Camera Control** melalui koneksi jaringan lokal yang sama (**Wi-Fi / Ethernet LAN**), dirancang setara dengan aplikasi **OSEE GoStream Desktop Control Software**.
 
+## Download APK Android (Siap Pasang)
+- **[Download `gostream-control-v1.1.0.apk` (53,1 MB)](https://github.com/syfrdn1010-byte/gostream-deck-control/raw/main/releases/gostream-control-v1.1.0.apk)**
+- SHA-256: `7ffb2058ed682397763834f75588a0563a314adaef25ed75dd0e6fb109d2e49e`
+
 ## Protokol Jaringan Resmi yang Didukung
 - **Control & Full State Sync**: TCP Port **`19010`** menggunakan framing biner resmi OSEE (`0xEB 0xA6 0x00` + `uint16 LE length` + UTF-8 JSON `get`/`set`/`pus` + `CRC-16/MODBUS`).
 - **Auto-Discovery Jaringan**:
